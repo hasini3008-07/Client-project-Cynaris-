@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% block title %}Product Prediction — ShopSmart Retail{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Product Category Prediction</h1>
+  <p class="page-subtitle">Enter a product title and description to predict its category</p>
+</div>
+
+<div class="prediction-layout">
+  <!-- Input Panel -->
+  <div class="prediction-input-panel">
+    <div class="form-card">
+      <h3>Product Details</h3>
+
+      <div class="form-group">
+        <label for="product-title">Product Title <span class="required">*</span></label>
+        <input type="text" id="product-title" class="form-input" placeholder="e.g. Wireless Bluetooth Headphones Pro"/>
+      </div>
+
+      <div class="form-group">
+        <label for="product-desc">Product Description <span class="required">*</span></label>
+        <textarea id="product-desc" class="form-textarea" rows="5"
+          placeholder="e.g. Premium over-ear headphones with active noise cancellation, 30-hour battery life…"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary btn-full" id="predict-btn" onclick="submitPrediction()">
+          Predict Category
+        </button>
+        <button class="btn btn-outline btn-full" onclick="clearForm()">Clear</button>
+      </div>
+
+      <!-- Quick test examples -->
+      <div class="quick-tests">
+        <p class="quick-label">Quick tests:</p>
+        <div class="quick-chips">
+          <button class="quick-chip" onclick="loadExample('electronics')">Electronics</button>
+          <button class="quick-chip" onclick="loadExample('books')">Books</button>
+          <button class="quick-chip" onclick="loadExample('grocery')">Grocery</button>
+          <button class="quick-chip" onclick="loadExample('sports')">Sports</button>
+          <button class="quick-chip" onclick="loadExample('pet')">Pet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Panel -->
+  <div class="prediction-result-panel">
+    <div id="result-placeholder" class="result-placeholder">
+      <div class="placeholder-icon">🔍</div>
+      <p>Your prediction result will appear here</p>
+    </div>
+
+    <div id="result-card" class="result-card hidden">
+      <div class="result-header">
+        <div class="result-category" id="result-category">—</div>
+        <div class="result-confidence" id="result-confidence">—</div>
+      </div>
+      <div class="confidence-bar-wrap">
+        <div class="confidence-bar" id="confidence-bar" style="width:0%"></div>
+      </div>
+
+      <h4>Top 3 Predictions</h4>
+      <div id="top3-list" class="top3-list"></div>
+
+      <div class="result-meta">
+        <span id="result-version"></span>
+        <span id="result-time"></span>
+      </div>
+    </div>
+
+    <div id="error-card" class="error-card hidden">
+      <div class="error-icon">⚠️</div>
+      <p id="error-message"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Prediction History -->
+<div class="section-card mt-4">
+  <div class="section-header">
+    <h3>Prediction History</h3>
+    <button class="btn btn-sm btn-danger" onclick="clearHistory()">Clear History</button>
+  </div>
+  <div id="history-empty" class="empty-state">No predictions yet.</div>
+  <table class="data-table" id="history-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Predicted Category</th>
+        <th>Confidence</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="history-body"></tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const EXAMPLES = {
+  electronics: {
+    title: "Wireless Bluetooth Earbuds",
+    desc:  "True wireless earbuds with 24-hour total battery, IPX5 water resistance, and touch controls."
+  },
+  books: {
+    title: "Machine Learning for Beginners",
+    desc:  "Comprehensive introduction to supervised and unsupervised learning with Python examples."
+  },
+  grocery: {
+    title: "Himalayan Pink Salt 1kg",
+    desc:  "Pure Himalayan rock salt, mineral-rich, unrefined, great for cooking and seasoning."
+  },
+  sports: {
+    title: "Resistance Band Set",
+    desc:  "5-piece latex resistance bands for home workout, strength training and yoga flexibility."
+  },
+  pet: {
+    title: "Premium Dog Treats Chicken",
+    desc:  "All-natural chicken flavoured treats for dogs, high protein, grain-free formula."
+  },
+};
+
+function loadExample(key) {
+  document.getElementById("product-title").value = EXAMPLES[key].title;
+  document.getElementById("product-desc").value  = EXAMPLES[key].desc;
+}
+
+async function submitPrediction() {
+  const title = document.getElementById("product-title").value.trim();
+  const desc  = document.getElementById("product-desc").value.trim();
+  if (!title && !desc) {
+    showError("Please enter a product title or description.");
+    return;
+  }
+
+  const btn = document.getElementById("predict-btn");
+  btn.textContent = "Predicting…";
+  btn.disabled    = true;
+
+  try {
+    const r = await fetch("/api/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, description: desc }),
+    });
+    const d = await r.json();
+
+    if (!r.ok || d.error) { showError(d.error || "Prediction failed."); return; }
+    showResult(d.result);
+    loadHistory();
+  } catch (e) {
+    showError("Network error: " + e.message);
+  } finally {
+    btn.textContent = "Predict Category";
+    btn.disabled    = false;
+  }
+}
+
+function showResult(res) {
+  document.getElementById("result-placeholder").classList.add("hidden");
+  document.getElementById("error-card").classList.add("hidden");
+  const card = document.getElementById("result-card");
+  card.classList.remove("hidden");
+
+  document.getElementById("result-category").textContent   = res.predicted_category;
+  document.getElementById("result-confidence").textContent = (res.confidence * 100).toFixed(1) + "%";
+  document.getElementById("confidence-bar").style.width    = (res.confidence * 100).toFixed(1) + "%";
+  document.getElementById("result-version").textContent    = "Model: " + res.version;
+  document.getElementById("result-time").textContent       = new Date(res.timestamp).toLocaleTimeString();
+
+  const top3Div = document.getElementById("top3-list");
+  top3Div.innerHTML = "";
+  (res.top3 || []).forEach((item, i) => {
+    const pct = (item.confidence * 100).toFixed(1);
+    top3Div.innerHTML += `
+      <div class="top3-item ${i===0 ? 'top3-first' : ''}">
+        <span class="top3-rank">${i+1}</span>
+        <span class="top3-cat">${item.category}</span>
+        <div class="top3-bar-wrap"><div class="top3-bar" style="width:${pct}%"></div></div>
+        <span class="top3-pct">${pct}%</span>
+      </div>`;
+  });
+}
+
+function showError(msg) {
+  document.getElementById("result-placeholder").classList.add("hidden");
+  document.getElementById("result-card").classList.add("hidden");
+  const ec = document.getElementById("error-card");
+  ec.classList.remove("hidden");
+  document.getElementById("error-message").textContent = msg;
+}
+
+function clearForm() {
+  document.getElementById("product-title").value = "";
+  document.getElementById("product-desc").value  = "";
+  document.getElementById("result-card").classList.add("hidden");
+  document.getElementById("error-card").classList.add("hidden");
+  document.getElementById("result-placeholder").classList.remove("hidden");
+}
+
+async function loadHistory() {
+  const r = await fetch("/api/history");
+  const d = await r.json();
+  const tbody = document.getElementById("history-body");
+  const empty = document.getElementById("history-empty");
+  const table = document.getElementById("history-table");
+  tbody.innerHTML = "";
+  if (!d.history || d.history.length === 0) {
+    empty.style.display = "block";
+    table.style.display = "none";
+    return;
+  }
+  empty.style.display = "none";
+  table.style.display = "table";
+  d.history.forEach(p => {
+    tbody.innerHTML += `<tr>
+      <td>${p.id}</td>
+      <td title="${p.input_title}">${(p.input_title || "—").substring(0,40)}</td>
+      <td><span class="category-badge">${p.predicted_category}</span></td>
+      <td>${(p.confidence * 100).toFixed(1)}%</td>
+      <td>${new Date(p.timestamp).toLocaleString()}</td>
+      <td><button class="btn btn-xs btn-danger" onclick="deleteHistoryItem(${p.id})">Delete</button></td>
+    </tr>`;
+  });
+}
+
+async function deleteHistoryItem(id) {
+  await fetch("/api/history/" + id, { method: "DELETE" });
+  loadHistory();
+}
+
+async function clearHistory() {
+  if (!confirm("Clear all prediction history?")) return;
+  await fetch("/api/history", { method: "DELETE" });
+  loadHistory();
+}
+
+document.addEventListener("DOMContentLoaded", loadHistory);
+</script>
+{% endblock %}

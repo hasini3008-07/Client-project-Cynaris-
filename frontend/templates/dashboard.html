@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}ML Dashboard — ShopSmart Retail{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">ML Dashboard</h1>
+  <div class="page-actions">
+    <button class="btn btn-sm btn-secondary" onclick="refreshDashboard()">↻ Refresh</button>
+    <button class="btn btn-sm btn-primary"   onclick="startTraining()">⚡ Retrain Model</button>
+  </div>
+</div>
+
+<!-- Training status banner -->
+<div id="training-banner" class="training-banner hidden"></div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid" id="kpi-grid">
+  <div class="kpi-card"><div class="kpi-icon">📦</div><div class="kpi-val" id="kpi-records">—</div><div class="kpi-label">Training Records</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🏷</div><div class="kpi-val">12</div><div class="kpi-label">Categories</div></div>
+  <div class="kpi-card highlight"><div class="kpi-icon">🎯</div><div class="kpi-val" id="kpi-test-acc">—</div><div class="kpi-label">Test Accuracy</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📐</div><div class="kpi-val" id="kpi-f1">—</div><div class="kpi-label">F1-Macro</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🔬</div><div class="kpi-val" id="kpi-precision">—</div><div class="kpi-label">Precision</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📡</div><div class="kpi-val" id="kpi-recall">—</div><div class="kpi-label">Recall</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🏷</div><div class="kpi-val" id="kpi-version">—</div><div class="kpi-label">Model Version</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🤖</div><div class="kpi-val" id="kpi-model">—</div><div class="kpi-label">Algorithm</div></div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="charts-row">
+  <div class="chart-card">
+    <h3>Category Distribution</h3>
+    <canvas id="categoryChart" height="300"></canvas>
+  </div>
+  <div class="chart-card">
+    <h3>Model Comparison (Validation)</h3>
+    <canvas id="modelComparisonChart" height="300"></canvas>
+  </div>
+</div>
+
+<!-- Per-Category Performance -->
+<div class="charts-row">
+  <div class="chart-card full-width">
+    <h3>Per-Category Performance (Test Set)</h3>
+    <canvas id="perCategoryChart" height="200"></canvas>
+  </div>
+</div>
+
+<!-- Confusion Matrix -->
+<div class="charts-row">
+  <div class="chart-card full-width">
+    <h3>Confusion Matrix</h3>
+    <div id="confusion-matrix-container">
+      <img id="cm-image" src="/api/dashboard/confusion_matrix_image" alt="Confusion Matrix" class="cm-img" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Predictions -->
+<div class="section-card">
+  <h3>Recent Predictions</h3>
+  <table class="data-table" id="recent-predictions-table">
+    <thead><tr><th>#</th><th>Title</th><th>Predicted Category</th><th>Confidence</th><th>Time</th></tr></thead>
+    <tbody id="recent-predictions-body"></tbody>
+  </table>
+</div>
+
+<!-- Version History -->
+<div class="section-card">
+  <h3>Model Version History</h3>
+  <table class="data-table" id="versions-table">
+    <thead><tr><th>Version</th><th>Algorithm</th><th>Val Acc</th><th>Test Acc</th><th>F1-Macro</th><th>Trained</th></tr></thead>
+    <tbody id="versions-body"></tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let categoryChart, modelChart, perCatChart;
+
+function pct(v) { return v != null ? (v * 100).toFixed(2) + "%" : "—"; }
+
+async function loadDashboard() {
+  const r   = await fetch("/api/dashboard/stats");
+  const d   = await r.json();
+
+  document.getElementById("kpi-records").textContent   = d.total_training_records?.toLocaleString() || "—";
+  document.getElementById("kpi-test-acc").textContent  = pct(d.test_accuracy);
+  document.getElementById("kpi-f1").textContent        = pct(d.f1_macro);
+  document.getElementById("kpi-precision").textContent = pct(d.precision);
+  document.getElementById("kpi-recall").textContent    = pct(d.recall);
+  document.getElementById("kpi-version").textContent   = d.current_version || "—";
+  document.getElementById("kpi-model").textContent     = (d.model_name || "—").replace("_"," ");
+
+  // Category distribution chart
+  if (d.per_category) {
+    const cats  = Object.keys(d.per_category);
+    const supps = cats.map(c => d.per_category[c].support);
+    buildCategoryChart(cats, supps);
+    buildPerCategoryChart(cats, d.per_category);
+  }
+
+  // Model comparison
+  if (d.model_comparison) {
+    buildModelComparisonChart(d.model_comparison);
+  }
+
+  // Recent predictions
+  const tbody = document.getElementById("recent-predictions-body");
+  tbody.innerHTML = "";
+  (d.recent_predictions || []).forEach(p => {
+    tbody.innerHTML += `<tr>
+      <td>${p.id}</td>
+      <td>${p.input_title?.substring(0,40) || "—"}</td>
+      <td><span class="category-badge">${p.predicted_category}</span></td>
+      <td>${(p.confidence * 100).toFixed(1)}%</td>
+      <td>${new Date(p.timestamp).toLocaleTimeString()}</td>
+    </tr>`;
+  });
+}
+
+async function loadVersions() {
+  const r = await fetch("/api/model/all_versions");
+  const d = await r.json();
+  const tbody = document.getElementById("versions-body");
+  tbody.innerHTML = "";
+  (d.versions || []).reverse().forEach(v => {
+    tbody.innerHTML += `<tr>
+      <td><strong>${v.version}</strong></td>
+      <td>${(v.model_name||"—").replace("_"," ")}</td>
+      <td>${pct(v.val_accuracy)}</td>
+      <td>${pct(v.test_accuracy)}</td>
+      <td>${pct(v.f1_macro)}</td>
+      <td>${v.training_date ? new Date(v.training_date).toLocaleString() : "—"}</td>
+    </tr>`;
+  });
+}
+
+function buildCategoryChart(cats, supports) {
+  const ctx = document.getElementById("categoryChart").getContext("2d");
+  if (categoryChart) categoryChart.destroy();
+  categoryChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: cats,
+      datasets: [{ label: "Products", data: supports,
+        backgroundColor: ["#2196F3","#4CAF50","#FF9800","#9C27B0","#F44336","#00BCD4","#FF5722","#795548","#607D8B","#E91E63","#8BC34A","#FFC107"],
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { maxRotation: 45, font: { size: 11 } } } }
+    }
+  });
+}
+
+function buildModelComparisonChart(comparison) {
+  const ctx    = document.getElementById("modelComparisonChart").getContext("2d");
+  if (modelChart) modelChart.destroy();
+  const names  = Object.keys(comparison).map(n => n.replace(/_/g," "));
+  const accVals = Object.values(comparison).map(v => +(v.val_accuracy * 100).toFixed(2));
+  const f1Vals  = Object.values(comparison).map(v => +(v.val_f1_macro * 100).toFixed(2));
+  modelChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: names,
+      datasets: [
+        { label: "Val Accuracy (%)", data: accVals, backgroundColor: "#2196F3" },
+        { label: "Val F1-Macro (%)", data: f1Vals,  backgroundColor: "#4CAF50" },
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: { y: { min: 0, max: 110 } },
+      plugins: { legend: { position: "top" } }
+    }
+  });
+}
+
+function buildPerCategoryChart(cats, perCat) {
+  const ctx    = document.getElementById("perCategoryChart").getContext("2d");
+  if (perCatChart) perCatChart.destroy();
+  const prec = cats.map(c => +(perCat[c].precision * 100).toFixed(2));
+  const rec  = cats.map(c => +(perCat[c].recall    * 100).toFixed(2));
+  const f1   = cats.map(c => +(perCat[c].f1        * 100).toFixed(2));
+  perCatChart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: cats,
+      datasets: [
+        { label: "Precision (%)", data: prec, backgroundColor: "#2196F3" },
+        { label: "Recall (%)",    data: rec,  backgroundColor: "#4CAF50" },
+        { label: "F1-Score (%)",  data: f1,   backgroundColor: "#FF9800" },
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: { x: { ticks: { maxRotation: 45, font:{ size:10 } } }, y: { min: 0, max: 110 } },
+      plugins: { legend: { position: "top" } }
+    }
+  });
+}
+
+function refreshDashboard() {
+  loadDashboard();
+  loadVersions();
+  document.getElementById("cm-image").src = "/api/dashboard/confusion_matrix_image?t=" + Date.now();
+}
+
+async function startTraining() {
+  const banner = document.getElementById("training-banner");
+  banner.className = "training-banner info";
+  banner.textContent = "Training started — please wait …";
+
+  const r = await fetch("/api/model/train", { method: "POST" });
+  const d = await r.json();
+  if (d.error) { banner.textContent = "Error: " + d.error; banner.className="training-banner error"; return; }
+
+  pollTrainingStatus();
+}
+
+function pollTrainingStatus() {
+  const banner = document.getElementById("training-banner");
+  const interval = setInterval(async () => {
+    const r = await fetch("/api/model/training_status");
+    const d = await r.json();
+    banner.textContent = d.message;
+    if (d.status === "completed") {
+      clearInterval(interval);
+      banner.className = "training-banner success";
+      banner.textContent = `Training complete! Version: ${d.version}`;
+      refreshDashboard();
+    } else if (d.status === "error") {
+      clearInterval(interval);
+      banner.className = "training-banner error";
+    }
+  }, 2000);
+}
+
+document.addEventListener("DOMContentLoaded", () => { loadDashboard(); loadVersions(); });
+</script>
+{% endblock %}

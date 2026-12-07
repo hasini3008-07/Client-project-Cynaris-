@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}Model Evaluation — ShopSmart Retail{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Model Evaluation Report</h1>
+  <p class="page-subtitle">Complete test-set performance analysis — Week 2</p>
+</div>
+
+<!-- Overall Metrics -->
+<div class="kpi-grid">
+  <div class="kpi-card highlight"><div class="kpi-icon">🎯</div><div class="kpi-val" id="ev-accuracy">—</div><div class="kpi-label">Test Accuracy</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📐</div><div class="kpi-val" id="ev-precision">—</div><div class="kpi-label">Precision (Macro)</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📡</div><div class="kpi-val" id="ev-recall">—</div><div class="kpi-label">Recall (Macro)</div></div>
+  <div class="kpi-card"><div class="kpi-icon">⚖️</div><div class="kpi-val" id="ev-f1macro">—</div><div class="kpi-label">F1-Macro</div></div>
+  <div class="kpi-card"><div class="kpi-icon">⚖️</div><div class="kpi-val" id="ev-f1weighted">—</div><div class="kpi-label">F1-Weighted</div></div>
+  <div class="kpi-card"><div class="kpi-icon">🏷</div><div class="kpi-val" id="ev-version">—</div><div class="kpi-label">Version</div></div>
+</div>
+
+<!-- Split Info -->
+<div class="kpi-grid" style="margin-top:0">
+  <div class="kpi-card"><div class="kpi-val" id="ev-train">—</div><div class="kpi-label">Train Set</div></div>
+  <div class="kpi-card"><div class="kpi-val" id="ev-val">—</div><div class="kpi-label">Validation Set</div></div>
+  <div class="kpi-card"><div class="kpi-val" id="ev-test">—</div><div class="kpi-label">Test Set</div></div>
+  <div class="kpi-card"><div class="kpi-val" id="ev-vocab">—</div><div class="kpi-label">Vocabulary</div></div>
+</div>
+
+<!-- Per-Category Report -->
+<div class="section-card">
+  <h3>Per-Category Classification Report</h3>
+  <table class="data-table" id="report-table">
+    <thead>
+      <tr><th>Category</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr>
+    </thead>
+    <tbody id="report-body"></tbody>
+  </table>
+</div>
+
+<!-- Confusion Matrix Image -->
+<div class="section-card">
+  <h3>Confusion Matrix</h3>
+  <img id="cm-eval-img" src="/api/dashboard/confusion_matrix_image" alt="Confusion Matrix" class="cm-img full-width-img"/>
+</div>
+
+<!-- Model Comparison -->
+<div class="section-card">
+  <h3>Model Comparison</h3>
+  <canvas id="evalCompChart" height="150"></canvas>
+</div>
+
+<!-- Version Selector -->
+<div class="section-card">
+  <h3>Compare Model Versions</h3>
+  <div class="compare-controls">
+    <select id="compare-v1" class="form-select"></select>
+    <span>vs</span>
+    <select id="compare-v2" class="form-select"></select>
+    <button class="btn btn-primary" onclick="compareVersions()">Compare</button>
+  </div>
+  <div id="compare-result" class="compare-result hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function pct(v) { return v != null ? (v*100).toFixed(2)+"%" : "—"; }
+
+async function loadEvaluation() {
+  const r = await fetch("/api/model/metadata?version=latest");
+  const d = await r.json();
+
+  document.getElementById("ev-accuracy").textContent   = pct(d.test_metrics?.accuracy);
+  document.getElementById("ev-precision").textContent  = pct(d.test_metrics?.precision_macro);
+  document.getElementById("ev-recall").textContent     = pct(d.test_metrics?.recall_macro);
+  document.getElementById("ev-f1macro").textContent    = pct(d.test_metrics?.f1_macro);
+  document.getElementById("ev-f1weighted").textContent = pct(d.test_metrics?.f1_weighted);
+  document.getElementById("ev-version").textContent    = d.version || "—";
+  document.getElementById("ev-train").textContent      = d.train_size?.toLocaleString() || "—";
+  document.getElementById("ev-val").textContent        = d.val_size?.toLocaleString() || "—";
+  document.getElementById("ev-test").textContent       = d.test_size?.toLocaleString() || "—";
+
+  const cr = d.test_metrics?.classification_report || {};
+  const tbody = document.getElementById("report-body");
+  tbody.innerHTML = "";
+  const skip = new Set(["accuracy","macro avg","weighted avg"]);
+  Object.entries(cr).filter(([k]) => !skip.has(k) && typeof cr[k] === "object").sort().forEach(([cat, s]) => {
+    tbody.innerHTML += `<tr>
+      <td>${cat}</td>
+      <td>${(s.precision*100).toFixed(2)}%</td>
+      <td>${(s.recall*100).toFixed(2)}%</td>
+      <td>${(s["f1-score"]*100).toFixed(2)}%</td>
+      <td>${s.support}</td>
+    </tr>`;
+  });
+  ["macro avg","weighted avg"].forEach(agg => {
+    if (cr[agg]) tbody.innerHTML += `<tr class="avg-row">
+      <td><strong>${agg}</strong></td>
+      <td>${(cr[agg].precision*100).toFixed(2)}%</td>
+      <td>${(cr[agg].recall*100).toFixed(2)}%</td>
+      <td>${(cr[agg]["f1-score"]*100).toFixed(2)}%</td>
+      <td>${cr[agg].support}</td>
+    </tr>`;
+  });
+
+  // Model comparison chart
+  if (d.model_comparison) {
+    const names = Object.keys(d.model_comparison).map(n=>n.replace(/_/g," "));
+    const acc   = Object.values(d.model_comparison).map(v=>(v.val_accuracy*100).toFixed(2));
+    const f1m   = Object.values(d.model_comparison).map(v=>(v.val_f1_macro*100).toFixed(2));
+    const ctx   = document.getElementById("evalCompChart").getContext("2d");
+    new Chart(ctx, {
+      type:"bar",
+      data:{ labels:names, datasets:[
+        { label:"Val Accuracy (%)", data:acc, backgroundColor:"#2196F3" },
+        { label:"Val F1-Macro (%)", data:f1m, backgroundColor:"#4CAF50" },
+      ]},
+      options:{ responsive:true, scales:{ y:{min:0,max:110} }, plugins:{legend:{position:"top"}} }
+    });
+  }
+}
+
+async function loadVersionSelectors() {
+  const r = await fetch("/api/model/all_versions");
+  const d = await r.json();
+  const versions = (d.versions || []).map(v => v.version);
+  ["compare-v1","compare-v2"].forEach((id,i) => {
+    const sel = document.getElementById(id);
+    versions.forEach((v,j) => {
+      const opt = document.createElement("option");
+      opt.value = v; opt.textContent = v;
+      if (j === versions.length - (i===0?2:1)) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+async function compareVersions() {
+  const v1 = document.getElementById("compare-v1").value;
+  const v2 = document.getElementById("compare-v2").value;
+  const r  = await fetch(`/api/model/compare?v1=${v1}&v2=${v2}`);
+  const d  = await r.json();
+  if (d.error) { alert(d.error); return; }
+
+  const res = document.getElementById("compare-result");
+  res.classList.remove("hidden");
+  const a = d.version_a, b = d.version_b;
+  res.innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>Metric</th><th>${a.version}</th><th>${b.version}</th></tr></thead>
+      <tbody>
+        <tr><td>Algorithm</td><td>${a.model_name||"—"}</td><td>${b.model_name||"—"}</td></tr>
+        <tr><td>Val Accuracy</td><td>${pct(a.val_accuracy)}</td><td>${pct(b.val_accuracy)}</td></tr>
+        <tr><td>Test Accuracy</td><td>${pct(a.test_accuracy)}</td><td>${pct(b.test_accuracy)}</td></tr>
+        <tr><td>F1-Macro</td><td>${pct(a.f1_macro)}</td><td>${pct(b.f1_macro)}</td></tr>
+        <tr><td>F1-Weighted</td><td>${pct(a.f1_weighted)}</td><td>${pct(b.f1_weighted)}</td></tr>
+      </tbody>
+    </table>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => { loadEvaluation(); loadVersionSelectors(); });
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}ShopSmart Retail ML — Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">AI/ML Internship Project · Week 2 Complete</div>
+    <h1 class="hero-title">ShopSmart Retail<br/><span class="hero-accent">Product Category Classifier</span></h1>
+    <p class="hero-subtitle">
+      Automatically predicts the correct product category from titles and descriptions
+      using TF-IDF + Machine Learning — trained on 5,000 real ShopSmart products.
+    </p>
+    <div class="hero-cta">
+      <a href="/predict"    class="btn btn-primary">Try a Prediction</a>
+      <a href="/dashboard"  class="btn btn-secondary">View Dashboard</a>
+    </div>
+  </div>
+  <div class="hero-stats" id="hero-stats">
+    <div class="stat-card"><div class="stat-num" id="stat-records">—</div><div class="stat-label">Training Records</div></div>
+    <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">Categories</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-accuracy">—</div><div class="stat-label">Test Accuracy</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-version">—</div><div class="stat-label">Model Version</div></div>
+  </div>
+</section>
+
+<!-- Categories Grid -->
+<section class="section">
+  <h2 class="section-title">12 Product Categories</h2>
+  <div class="categories-grid" id="categories-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="section about-section" id="about">
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="about-icon">📊</div>
+      <h3>Dataset</h3>
+      <p>5,000 products across 12 balanced categories from <code>aiml_shopmart_products.csv</code>. Zero missing values, zero duplicates.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🔧</div>
+      <h3>Preprocessing</h3>
+      <p>Title + description combined, HTML stripped, lowercased, stopwords removed, WordNet lemmatisation applied.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🤖</div>
+      <h3>Models Compared</h3>
+      <p>Multinomial Naive Bayes · Logistic Regression · Linear SVM — evaluated on a held-out 15 % test set.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🏆</div>
+      <h3>Technology</h3>
+      <p>Python · scikit-learn · NLTK · TF-IDF · Flask · Chart.js — full production-ready ML pipeline.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("/api/dashboard/stats")
+    .then(r => r.json())
+    .then(d => {
+      document.getElementById("stat-records").textContent   = d.total_training_records?.toLocaleString() || "—";
+      document.getElementById("stat-accuracy").textContent  = d.test_accuracy ? (d.test_accuracy * 100).toFixed(1) + "%" : "—";
+      document.getElementById("stat-version").textContent   = d.current_version || "—";
+
+      const grid = document.getElementById("categories-grid");
+      const icons = ["💻","👗","🏠","📚","💄","⚽","🧸","❤️","🚗","🛒","📎","🐾"];
+      (d.categories || []).forEach((cat, i) => {
+        const div = document.createElement("div");
+        div.className = "category-chip";
+        div.innerHTML = `<span class="cat-icon">${icons[i] || "📦"}</span><span>${cat}</span>`;
+        grid.appendChild(div);
+      });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,962 @@
+[
+  {
+    "id": 1,
+    "predicted_category": "Electronics",
+    "confidence": 1.0,
+    "confidence_pct": 100.0,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 1.0
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Wireless Bluetooth Headphones",
+    "input_description": "30-hour battery noise cancellation",
+    "timestamp": "2026-12-07T13:07:54.711280"
+  },
+  {
+    "id": 2,
+    "predicted_category": "Electronics",
+    "confidence": 1.0,
+    "confidence_pct": 100.0,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 1.0
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Wireless Bluetooth Headphones",
+    "input_description": "30-hour battery life noise cancellation",
+    "timestamp": "2026-12-07T13:07:54.760963"
+  },
+  {
+    "id": 3,
+    "predicted_category": "Home & Kitchen",
+    "confidence": 0.9954,
+    "confidence_pct": 99.54,
+    "top3": [
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.9954
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0027
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0012
+      }
+    ],
+    "version": "latest",
+    "input_title": "Stainless Steel Cookware",
+    "input_description": "10-piece kitchen set with non-stick coating",
+    "timestamp": "2026-12-07T13:07:54.816248"
+  },
+  {
+    "id": 4,
+    "predicted_category": "Fashion",
+    "confidence": 0.9857,
+    "confidence_pct": 98.57,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.9857
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.0097
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0013
+      }
+    ],
+    "version": "latest",
+    "input_title": "Running Shoes",
+    "input_description": "Lightweight athletic footwear",
+    "timestamp": "2026-12-07T13:07:54.878140"
+  },
+  {
+    "id": 5,
+    "predicted_category": "Automotive",
+    "confidence": 0.9997,
+    "confidence_pct": 99.97,
+    "top3": [
+      {
+        "category": "Automotive",
+        "confidence": 0.9997
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0001
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Car Seat Cover Set",
+    "input_description": "Universal fit polyester seat covers for all car models",
+    "timestamp": "2026-12-07T13:07:54.928009"
+  },
+  {
+    "id": 6,
+    "predicted_category": "Beauty & Personal Care",
+    "confidence": 0.9994,
+    "confidence_pct": 99.94,
+    "top3": [
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.9994
+      },
+      {
+        "category": "Fashion",
+        "confidence": 0.0002
+      },
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.0002
+      }
+    ],
+    "version": "latest",
+    "input_title": "Moisturising Face Cream SPF30",
+    "input_description": "Lightweight daily moisturiser with sun protection",
+    "timestamp": "2026-12-07T13:07:54.977939"
+  },
+  {
+    "id": 7,
+    "predicted_category": "Books",
+    "confidence": 0.9999,
+    "confidence_pct": 99.99,
+    "top3": [
+      {
+        "category": "Books",
+        "confidence": 0.9999
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Data Science Handbook",
+    "input_description": "Comprehensive guide to data analysis with Python",
+    "timestamp": "2026-12-07T13:07:55.026001"
+  },
+  {
+    "id": 8,
+    "predicted_category": "Electronics",
+    "confidence": 0.9996,
+    "confidence_pct": 99.96,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 0.9996
+      },
+      {
+        "category": "Automotive",
+        "confidence": 0.0002
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0001
+      }
+    ],
+    "version": "latest",
+    "input_title": "Smart LED TV 55 inch",
+    "input_description": "4K Ultra HD smart TV with HDR and built-in streaming apps",
+    "timestamp": "2026-12-07T13:07:55.077785"
+  },
+  {
+    "id": 9,
+    "predicted_category": "Fashion",
+    "confidence": 0.9972,
+    "confidence_pct": 99.72,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.9972
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0009
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0006
+      }
+    ],
+    "version": "latest",
+    "input_title": "Men Cotton Formal Shirt",
+    "input_description": "Slim fit cotton shirt for office and casual wear",
+    "timestamp": "2026-12-07T13:07:55.111268"
+  },
+  {
+    "id": 10,
+    "predicted_category": "Beauty & Personal Care",
+    "confidence": 0.2312,
+    "confidence_pct": 23.12,
+    "top3": [
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.2312
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.17
+      },
+      {
+        "category": "Electronics",
+        "confidence": 0.1578
+      }
+    ],
+    "version": "latest",
+    "input_title": "Basmati Rice 5kg Premium",
+    "input_description": "Long grain aged basmati rice from Dehradun",
+    "timestamp": "2026-12-07T13:07:55.161282"
+  },
+  {
+    "id": 11,
+    "predicted_category": "Health & Wellness",
+    "confidence": 0.9775,
+    "confidence_pct": 97.75,
+    "top3": [
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.9775
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0113
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0022
+      }
+    ],
+    "version": "latest",
+    "input_title": "Multivitamin Tablets",
+    "input_description": "Daily multivitamin supplement with Vitamin C and D",
+    "timestamp": "2026-12-07T13:07:55.211420"
+  },
+  {
+    "id": 12,
+    "predicted_category": "Sports & Outdoors",
+    "confidence": 0.4024,
+    "confidence_pct": 40.24,
+    "top3": [
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.4024
+      },
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.3903
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.1247
+      }
+    ],
+    "version": "latest",
+    "input_title": "Pressure Cooker 5 Litre",
+    "input_description": "Stainless steel pressure cooker with safety valve",
+    "timestamp": "2026-12-07T13:07:55.261032"
+  },
+  {
+    "id": 13,
+    "predicted_category": "Office Supplies",
+    "confidence": 0.9407,
+    "confidence_pct": 94.07,
+    "top3": [
+      {
+        "category": "Office Supplies",
+        "confidence": 0.9407
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0261
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0034
+      }
+    ],
+    "version": "latest",
+    "input_title": "A4 Printing Paper 500 sheets",
+    "input_description": "80gsm white copy paper for laser and inkjet printers",
+    "timestamp": "2026-12-07T13:07:55.294516"
+  },
+  {
+    "id": 14,
+    "predicted_category": "Automotive",
+    "confidence": 0.2733,
+    "confidence_pct": 27.33,
+    "top3": [
+      {
+        "category": "Automotive",
+        "confidence": 0.2733
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.2681
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.22
+      }
+    ],
+    "version": "latest",
+    "input_title": "Samsung Galaxy Phone",
+    "input_description": "",
+    "timestamp": "2026-12-07T13:07:55.344579"
+  },
+  {
+    "id": 15,
+    "predicted_category": "Pet Supplies",
+    "confidence": 0.5978,
+    "confidence_pct": 59.78,
+    "top3": [
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.5978
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.2098
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0749
+      }
+    ],
+    "version": "latest",
+    "input_title": "Dog Leash Nylon Adjustable",
+    "input_description": "Strong nylon leash with padded handle for medium dogs",
+    "timestamp": "2026-12-07T13:07:55.393508"
+  },
+  {
+    "id": 16,
+    "predicted_category": "Fashion",
+    "confidence": 0.6807,
+    "confidence_pct": 68.07,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.6807
+      },
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.0628
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0529
+      }
+    ],
+    "version": "latest",
+    "input_title": "Cricket Bat English Willow",
+    "input_description": "Full size cricket bat for professional matches",
+    "timestamp": "2026-12-07T13:07:55.427773"
+  },
+  {
+    "id": 17,
+    "predicted_category": "Toys & Games",
+    "confidence": 0.9969,
+    "confidence_pct": 99.69,
+    "top3": [
+      {
+        "category": "Toys & Games",
+        "confidence": 0.9969
+      },
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.0015
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0005
+      }
+    ],
+    "version": "latest",
+    "input_title": "LEGO Building Blocks Set",
+    "input_description": "400-piece building blocks for children aged 6 and above",
+    "timestamp": "2026-12-07T13:07:55.478131"
+  },
+  {
+    "id": 18,
+    "predicted_category": "Electronics",
+    "confidence": 0.9956,
+    "confidence_pct": 99.56,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 0.9956
+      },
+      {
+        "category": "Automotive",
+        "confidence": 0.0012
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0003
+      }
+    ],
+    "version": "latest",
+    "input_title": "Bluetooth Speaker \u20b9999",
+    "input_description": "Portable speaker with 10W output",
+    "timestamp": "2026-12-07T13:07:55.527739"
+  },
+  {
+    "id": 19,
+    "predicted_category": "Toys & Games",
+    "confidence": 0.8169,
+    "confidence_pct": 81.69,
+    "top3": [
+      {
+        "category": "Toys & Games",
+        "confidence": 0.8169
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0169
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0169
+      }
+    ],
+    "version": "latest",
+    "input_title": "book",
+    "input_description": "",
+    "timestamp": "2026-12-07T13:07:55.561279"
+  },
+  {
+    "id": 20,
+    "predicted_category": "Electronics",
+    "confidence": 0.9962,
+    "confidence_pct": 99.62,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 0.9962
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0014
+      },
+      {
+        "category": "Automotive",
+        "confidence": 0.0008
+      }
+    ],
+    "version": "latest",
+    "input_title": "Wireless Bluetooth Earbuds",
+    "input_description": "True wireless earbuds with 24-hour total battery",
+    "timestamp": "2026-12-07T13:10:55.917924"
+  },
+  {
+    "id": 21,
+    "predicted_category": "Electronics",
+    "confidence": 1.0,
+    "confidence_pct": 100.0,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 1.0
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Wireless Bluetooth Headphones",
+    "input_description": "30-hour battery noise cancellation",
+    "timestamp": "2026-12-07T13:22:13.027730"
+  },
+  {
+    "id": 22,
+    "predicted_category": "Electronics",
+    "confidence": 1.0,
+    "confidence_pct": 100.0,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 1.0
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Wireless Bluetooth Headphones",
+    "input_description": "30-hour battery life noise cancellation",
+    "timestamp": "2026-12-07T13:22:13.078081"
+  },
+  {
+    "id": 23,
+    "predicted_category": "Home & Kitchen",
+    "confidence": 0.9954,
+    "confidence_pct": 99.54,
+    "top3": [
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.9954
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0027
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0012
+      }
+    ],
+    "version": "latest",
+    "input_title": "Stainless Steel Cookware",
+    "input_description": "10-piece kitchen set with non-stick coating",
+    "timestamp": "2026-12-07T13:22:13.155157"
+  },
+  {
+    "id": 24,
+    "predicted_category": "Fashion",
+    "confidence": 0.9857,
+    "confidence_pct": 98.57,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.9857
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.0097
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0013
+      }
+    ],
+    "version": "latest",
+    "input_title": "Running Shoes",
+    "input_description": "Lightweight athletic footwear",
+    "timestamp": "2026-12-07T13:22:13.212007"
+  },
+  {
+    "id": 25,
+    "predicted_category": "Automotive",
+    "confidence": 0.9997,
+    "confidence_pct": 99.97,
+    "top3": [
+      {
+        "category": "Automotive",
+        "confidence": 0.9997
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0001
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Car Seat Cover Set",
+    "input_description": "Universal fit polyester seat covers for all car models",
+    "timestamp": "2026-12-07T13:22:13.261031"
+  },
+  {
+    "id": 26,
+    "predicted_category": "Beauty & Personal Care",
+    "confidence": 0.9994,
+    "confidence_pct": 99.94,
+    "top3": [
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.9994
+      },
+      {
+        "category": "Fashion",
+        "confidence": 0.0002
+      },
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.0002
+      }
+    ],
+    "version": "latest",
+    "input_title": "Moisturising Face Cream SPF30",
+    "input_description": "Lightweight daily moisturiser with sun protection",
+    "timestamp": "2026-12-07T13:22:13.294451"
+  },
+  {
+    "id": 27,
+    "predicted_category": "Books",
+    "confidence": 0.9999,
+    "confidence_pct": 99.99,
+    "top3": [
+      {
+        "category": "Books",
+        "confidence": 0.9999
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.0
+      }
+    ],
+    "version": "latest",
+    "input_title": "Data Science Handbook",
+    "input_description": "Comprehensive guide to data analysis with Python",
+    "timestamp": "2026-12-07T13:22:13.344400"
+  },
+  {
+    "id": 28,
+    "predicted_category": "Electronics",
+    "confidence": 0.9996,
+    "confidence_pct": 99.96,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 0.9996
+      },
+      {
+        "category": "Automotive",
+        "confidence": 0.0002
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0001
+      }
+    ],
+    "version": "latest",
+    "input_title": "Smart LED TV 55 inch",
+    "input_description": "4K Ultra HD smart TV with HDR and built-in streaming apps",
+    "timestamp": "2026-12-07T13:22:13.394465"
+  },
+  {
+    "id": 29,
+    "predicted_category": "Fashion",
+    "confidence": 0.9972,
+    "confidence_pct": 99.72,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.9972
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.0009
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0006
+      }
+    ],
+    "version": "latest",
+    "input_title": "Men Cotton Formal Shirt",
+    "input_description": "Slim fit cotton shirt for office and casual wear",
+    "timestamp": "2026-12-07T13:22:13.444759"
+  },
+  {
+    "id": 30,
+    "predicted_category": "Beauty & Personal Care",
+    "confidence": 0.2312,
+    "confidence_pct": 23.12,
+    "top3": [
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.2312
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.17
+      },
+      {
+        "category": "Electronics",
+        "confidence": 0.1578
+      }
+    ],
+    "version": "latest",
+    "input_title": "Basmati Rice 5kg Premium",
+    "input_description": "Long grain aged basmati rice from Dehradun",
+    "timestamp": "2026-12-07T13:22:13.477787"
+  },
+  {
+    "id": 31,
+    "predicted_category": "Health & Wellness",
+    "confidence": 0.9775,
+    "confidence_pct": 97.75,
+    "top3": [
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.9775
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0113
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0022
+      }
+    ],
+    "version": "latest",
+    "input_title": "Multivitamin Tablets",
+    "input_description": "Daily multivitamin supplement with Vitamin C and D",
+    "timestamp": "2026-12-07T13:22:13.527905"
+  },
+  {
+    "id": 32,
+    "predicted_category": "Sports & Outdoors",
+    "confidence": 0.4024,
+    "confidence_pct": 40.24,
+    "top3": [
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.4024
+      },
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.3903
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.1247
+      }
+    ],
+    "version": "latest",
+    "input_title": "Pressure Cooker 5 Litre",
+    "input_description": "Stainless steel pressure cooker with safety valve",
+    "timestamp": "2026-12-07T13:22:13.577508"
+  },
+  {
+    "id": 33,
+    "predicted_category": "Office Supplies",
+    "confidence": 0.9407,
+    "confidence_pct": 94.07,
+    "top3": [
+      {
+        "category": "Office Supplies",
+        "confidence": 0.9407
+      },
+      {
+        "category": "Beauty & Personal Care",
+        "confidence": 0.0261
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0034
+      }
+    ],
+    "version": "latest",
+    "input_title": "A4 Printing Paper 500 sheets",
+    "input_description": "80gsm white copy paper for laser and inkjet printers",
+    "timestamp": "2026-12-07T13:22:13.611023"
+  },
+  {
+    "id": 34,
+    "predicted_category": "Automotive",
+    "confidence": 0.2733,
+    "confidence_pct": 27.33,
+    "top3": [
+      {
+        "category": "Automotive",
+        "confidence": 0.2733
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.2681
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.22
+      }
+    ],
+    "version": "latest",
+    "input_title": "Samsung Galaxy Phone",
+    "input_description": "",
+    "timestamp": "2026-12-07T13:22:13.660924"
+  },
+  {
+    "id": 35,
+    "predicted_category": "Pet Supplies",
+    "confidence": 0.5978,
+    "confidence_pct": 59.78,
+    "top3": [
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.5978
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.2098
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0749
+      }
+    ],
+    "version": "latest",
+    "input_title": "Dog Leash Nylon Adjustable",
+    "input_description": "Strong nylon leash with padded handle for medium dogs",
+    "timestamp": "2026-12-07T13:22:13.710977"
+  },
+  {
+    "id": 36,
+    "predicted_category": "Fashion",
+    "confidence": 0.6807,
+    "confidence_pct": 68.07,
+    "top3": [
+      {
+        "category": "Fashion",
+        "confidence": 0.6807
+      },
+      {
+        "category": "Pet Supplies",
+        "confidence": 0.0628
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0529
+      }
+    ],
+    "version": "latest",
+    "input_title": "Cricket Bat English Willow",
+    "input_description": "Full size cricket bat for professional matches",
+    "timestamp": "2026-12-07T13:22:13.761862"
+  },
+  {
+    "id": 37,
+    "predicted_category": "Toys & Games",
+    "confidence": 0.9969,
+    "confidence_pct": 99.69,
+    "top3": [
+      {
+        "category": "Toys & Games",
+        "confidence": 0.9969
+      },
+      {
+        "category": "Home & Kitchen",
+        "confidence": 0.0015
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0005
+      }
+    ],
+    "version": "latest",
+    "input_title": "LEGO Building Blocks Set",
+    "input_description": "400-piece building blocks for children aged 6 and above",
+    "timestamp": "2026-12-07T13:22:13.809827"
+  },
+  {
+    "id": 38,
+    "predicted_category": "Electronics",
+    "confidence": 0.9956,
+    "confidence_pct": 99.56,
+    "top3": [
+      {
+        "category": "Electronics",
+        "confidence": 0.9956
+      },
+      {
+        "category": "Automotive",
+        "confidence": 0.0012
+      },
+      {
+        "category": "Toys & Games",
+        "confidence": 0.0003
+      }
+    ],
+    "version": "latest",
+    "input_title": "Bluetooth Speaker \u20b9999",
+    "input_description": "Portable speaker with 10W output",
+    "timestamp": "2026-12-07T13:22:13.844393"
+  },
+  {
+    "id": 39,
+    "predicted_category": "Toys & Games",
+    "confidence": 0.8169,
+    "confidence_pct": 81.69,
+    "top3": [
+      {
+        "category": "Toys & Games",
+        "confidence": 0.8169
+      },
+      {
+        "category": "Books",
+        "confidence": 0.0169
+      },
+      {
+        "category": "Health & Wellness",
+        "confidence": 0.0169
+      }
+    ],
+    "version": "latest",
+    "input_title": "book",
+    "input_description": "",
+    "timestamp": "2026-12-07T13:22:13.894741"
+  },
+  {
+    "id": 40,
+    "predicted_category": "Automotive",
+    "confidence": 0.084,
+    "confidence_pct": 8.4,
+    "top3": [
+      {
+        "category": "Toys & Games",
+        "confidence": 0.084
+      },
+      {
+        "category": "Sports & Outdoors",
+        "confidence": 0.084
+      },
+      {
+        "category": "Office Supplies",
+        "confidence": 0.084
+      }
+    ],
+    "version": "latest",
+    "input_title": "iphone",
+    "input_description": "",
+    "timestamp": "2026-12-07T13:30:11.748611"
+  }
+]
